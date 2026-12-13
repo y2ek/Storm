@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#06101a">
+<title>孤舟 · ADRIFT</title>
+<style>
+:root{color-scheme:dark;--edge:clamp(20px,3.3vw,68px);--gold:#f8d195;--glass:rgba(7,19,29,.35)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100dvh;overflow:hidden;user-select:none;-webkit-user-select:none;background:#060f19;color:#f1f5f5;font:14px/1.45 "Microsoft YaHei","PingFang SC",sans-serif;touch-action:none;-webkit-tap-highlight-color:transparent}
+#sea,#veil,#ui{position:fixed;inset:0;width:100vw;height:100dvh;display:block}
+#veil,#ui{pointer-events:none}
+#veil{background:linear-gradient(180deg,rgba(1,10,21,.36),transparent 18%,transparent 66%,rgba(0,8,17,.67));transition:opacity 1s}
+#ui{display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:calc(env(safe-area-inset-top) + clamp(23px,4.2vh,61px)) var(--edge) calc(env(safe-area-inset-bottom) + clamp(26px,5.2vh,76px));text-shadow:0 1px 7px #010b18;transition:opacity .48s}
+header,nav,.brand,.start,.note,.cta,.hint,.help,.keys,.balance{display:flex;align-items:center}
+header{transition:opacity .47s;justify-content:space-between;width:100%;align-items:center}
+svg{display:block;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;width:21px;height:21px;flex:none}
+.brand{gap:15px;filter:drop-shadow(0 1px 4px #05132170)}
+.mark{width:54px;height:54px;stroke-width:1.5}
+h1{font:600 28px/1 "STSong","Songti SC","SimSun",serif;letter-spacing:.26em;margin:0 -7px 0 -1px}
+small{display:block;margin-top:8px;font:500 10px/1 Georgia,"Times New Roman",serif;letter-spacing:.42em}
+nav{gap:10px}
+button{display:flex;align-items:center;justify-content:center;pointer-events:auto;cursor:pointer;border:none;outline:none;color:inherit;font:inherit;padding:0;touch-action:none;background:none;transition:background .23s,color .23s,transform .22s,border-color .22s}
+button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+nav button,.touch button{height:43px;width:43px;border:1px solid #e7f5ff59;border-radius:50%;background:var(--glass);backdrop-filter:blur(10px)}
+nav svg{width:19px;height:19px}
+#light svg{width:18px;height:18px}
+#mute svg{width:21px;height:21px}
+button:active{transform:scale(.93)}
+@media (hover:hover) {nav button:hover,.touch button:hover{background:#daeaff33;border-color:#ffffffbe}
+nav button{position:relative}nav button:after{content:attr(aria-label);display:block;position:absolute;right:auto;top:125%;padding:5px 10px;border-radius:4px;color:white;background:#04111fc9;white-space:nowrap;opacity:0;visibility:hidden;font-size:12px;transition:opacity .18s ease .24s}
+nav button:hover:after{visibility:visible;opacity:1}}
+.alternate,[aria-pressed=true] .default,[data-mode=ready] #pause,[data-mode=end] #pause,body:not([data-mode=play]) .help,[data-mode=play] .start,body:not([data-mode=ready]) .note{display:none}
+[aria-pressed=true] .alternate{display:block}
+#light[aria-pressed=true]{color:var(--gold)}
+.start{flex-direction:column;gap:18px}
+.cta{gap:20px}
+.cta:before,.cta:after{content:"";width:clamp(22px,4.9vw,99px);height:1px;background:linear-gradient(90deg,transparent,#f9e4b89c)}
+.cta:after{transform:scaleX(-1)}
+#go{height:54px;min-width:185px;border:1px solid #fff0cecc;padding:0 30px;border-radius:32px;letter-spacing:.24em;font-size:16px;text-indent:.24em;color:#fff8e9;font-weight:500;background:linear-gradient(#1324349c,#07111dc7);box-shadow:0 5px 30px #020a163d,inset 0 0 25px #ddbe7d13;backdrop-filter:blur(15px);gap:12px}
+#go svg{width:15px;height:15px;fill:var(--gold);color:var(--gold)}
+[data-mode=end] #go svg{width:19px;height:19px;fill:none}
+#go:hover{background:#4d4334a6;border-color:#ffdda9;transform:translateY(-2px)}
+.note{gap:10px;font-size:12px;letter-spacing:.12em;color:#deebf4ce}
+.note svg{width:16px;height:16px}
+.dot{height:3px;width:3px;border-radius:100%;background:var(--gold)}
+.help{position:relative;gap:8px;flex-direction:column;transition:opacity 1s}
+.hint{gap:22px;font-size:12px;letter-spacing:.095em;color:#dce7ed;transition:opacity .65s}
+.keys{gap:6px;white-space:nowrap}
+kbd{min-width:23px;line-height:21px;text-align:center;border:1px solid #f4faff8c;background:#06152477;font:500 12px/21px system-ui,sans-serif;padding:0 5px;border-radius:4px}
+.balance{gap:10px;filter:drop-shadow(0 1px 4px #061321)}
+.balance svg{width:172px;height:36px;stroke-width:1.3}
+#pointer{transform-origin:86px 135px}
+.touch{display:none}
+#wait{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:21px;background:#081520;letter-spacing:.3em;font:16px "SimSun",serif}
+#wait[hidden]{display:none}
+#wait svg{animation:rock 2s ease-in-out infinite alternate}
+@keyframes rock{from{transform:translateY(-5px) rotate(-6deg)}to{transform:translateY(5px) rotate(6deg)}}
+[data-mode=play] #sea{cursor:grab}
+[data-mode=play] #sea:active{cursor:grabbing}
+[data-mode=play] #veil{opacity:.43}
+[data-mode=paused] #veil,[data-mode=end] #veil{background:linear-gradient(#020e1966,transparent 49%,#000b18b3)}
+[data-mode=paused] .start,[data-mode=end] .start{padding-bottom:3vh}
+[data-mode=end] .start{animation:show .8s ease-out}
+@keyframes show{from{opacity:0;transform:translateY(12px)}}
+.quiet #ui,.quiet #veil{opacity:0}
+.quiet #ui button{pointer-events:none}
+@media (pointer:coarse),(max-width:680px){
+ .touch{display:flex;justify-content:space-between;align-items:center;position:fixed;left:var(--edge);right:var(--edge);bottom:calc(env(safe-area-inset-bottom) + 4.5vh)}
+ .touch div{display:flex;gap:10px}.touch button{width:49px;height:49px;font-size:12px;letter-spacing:.08em}.touch #paddle{width:63px;height:63px}
+ .touch button.pressed{color:#101b22;background:#efd4a6}
+ .hint{display:none}.balance svg{width:115px}.help{margin-bottom:12px}
+}
+@media (max-width:620px),(max-height:520px){
+ :root{--edge:19px}.brand{gap:9px}.mark{width:41px;height:41px}
+ h1{font-size:22px;letter-spacing:.24em}small{font-size:8px;margin-top:5px;letter-spacing:.36em}
+ nav{gap:7px}nav button{width:36px;height:36px}nav button svg,#mute svg,#light svg{width:17px;height:17px}
+ #ui{padding-top:calc(env(safe-area-inset-top) + 19px)}
+ #go{height:49px;min-width:168px;font-size:15px}.start{gap:14px}
+}
+@media(max-width:410px){.help{margin:0 0 48px}}
+@media(max-height:520px){#ui{padding-bottom:15px}.start{gap:8px}#go{height:40px;min-width:143px;padding:0 22px;font-size:14px}.note{font-size:10px}}
+</style></head>
+<body data-mode="ready">
+<canvas id="sea" aria-label="雷暴中的独木舟，按回车开始，A 和 D 左右倾身，空格用力划桨，拖动视角，P 暂停，R 重来，M 静音，H 隐藏界面"></canvas>
+<div id="veil"></div>
+<main id="ui">
+<header>
+ <div class="brand">
+  <svg class="mark" viewBox="0 0 56 56" aria-hidden="true"><path d="M5.5 33a23.1 23.1 0 1 1 45 0M11 43a23 23 0 0 0 34 0"/>
+  <path d="M8 28q19 7 40-2-5.5 7-11 9M8 28q3 5 9 7M3 35q6-2 12 0t12 0 12 0 13 0M8 39q5-1 10 .5t10 0 10 0 10 .5M20 33 37 17"/>
+  <path stroke="none" fill="currentColor" d="m38.5 14-2.9 1.1-5.3 5.6 2.4 2.4 5.3-5.8Z"/>
+  <path stroke="none" fill="#ffdfa7" d="m22 10 1.2 5.5 4.8 1.3-4.8 1.3-1.2 5.6-1.2-5.6-4.8-1.3 4.8-1.3Z"/></svg>
+  <div><h1>孤舟</h1><small>ADRIFT</small></div>
+ </div>
+ <nav aria-label="播放设置">
+  <button id="pause" aria-label="暂停 (P)" aria-pressed="false"><svg viewBox="0 0 24 24"><path class="default" d="M8 5v14M16 5v14" stroke-width="3"/><path class="alternate" d="m7 4 12 8-12 8Z"/></svg></button>
+  <button id="light" aria-label="减弱闪光" aria-pressed="false"><svg viewBox="0 0 24 24"><path class="default" d="M14 2 4 14h7l-1 8 10-12h-7Z"/><path class="alternate" d="m3 3 18 18M10 7l4-5-1 7m4 1h3l-2 3m-3 4-5 5 1-8H4l3-4"/></svg></button>
+  <button id="mute" aria-label="静音 (M)" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M11 4 5.5 9H2v6h3.5l5.5 5Z"/><path class="default" d="M15 8q4 4 0 8m3-11q7 7 0 14"/><path class="alternate" d="m16 9 6 6m-6 0 6-6"/></svg></button>
+  <button id="fullscreen" aria-label="全屏 (F)" aria-pressed="false"><svg viewBox="0 0 24 24"><path class="default" d="M3 9V4h5m8 0h5v5m0 6v5h-5m-8 0H3v-5"/><path class="alternate" d="M8 4v5H3m18 0h-5V4m0 16v-5h5M3 15h5v5"/></svg></button>
+ </nav>
+</header>
+<div class="start">
+ <div class="cta"><button id="go"><svg viewBox="0 0 24 24"><path id="startIcon" d="M5 3 21 12 5 21Z"/></svg><span id="label">进入风暴</span></button></div>
+ <div class="note"><svg viewBox="0 0 24 24"><path d="M3 16v-5a9 9 0 0 1 18 0v5m-18-2a2 2 0 0 1 2-2h2v8H5a2 2 0 0 1-2-2zm18 0a2 2 0 0 0-2-2h-2v8h2a2 2 0 0 0 2-2z"/></svg>建议佩戴耳机<span class="dot"></span><span id="warning">含闪电强光</span></div>
+</div>
+<div class="help">
+ <div class="balance">
+  <svg viewBox="0 0 172 36" aria-label="船身倾斜度">
+   <path d="M9 33Q86-17 163 33" opacity=".52" stroke-width="1"/>
+   <path d="M63 10Q86 5 109 10" stroke-width="2.5" stroke="#f6ce90"/>
+   <path d="m18 27-3-4m20-6-1-3m17-2-1-3m104 18 3-4m-20-6 1-3m-17-2 1-3M86 6V2" opacity=".78"/>
+   <g id="pointer"><path d="M86 5 91 10 86 15 81 10Z" fill="#fff" stroke="#fff"/><path d="m77 22 9 2 9-2"/></g>
+  </svg>
+ </div>
+ <div class="hint"><span class="keys"><kbd>A</kbd><kbd>D</kbd> 左右倾身</span><span class="keys"><kbd>空格</kbd> 用力划桨</span><span class="keys"><svg viewBox="0 0 24 24" style="width:16px;height:16px"><rect x="5" y="2" width="14" height="20" rx="7"/><path d="M12 3v6"/></svg>拖动视角</span></div>
+ <div class="touch"><div><button id="left" aria-label="向左倾身"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button><button id="right" aria-label="向右倾身"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button></div><button id="paddle">划桨</button></div>
+</div>
+</main>
+<div id="wait"><svg viewBox="0 0 60 28" class="mark"><path d="M8 10q19 7 40-2-5.5 7-11 9M8 10q3 5 9 7M3 17q6-2 12 0t12 0 12 0 13 0M8 21q5-1 10 .5t10 0 10 0 10 .5"/></svg><span>孤舟</span></div>
+<script>/*bundle*/</script>
+</body></html>

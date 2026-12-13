@@ -1,0 +1,14 @@
+# Dependencies and local settings
+node_modules/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+Thumbs.db
+
+# Local copies of the source and browser test output
+/Adrift-source.zip
+/test/*.jpg
+/test-results/
+/playwright-report/

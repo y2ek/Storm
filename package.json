@@ -1,0 +1,18 @@
+{
+  "name": "adrift-three-storm",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.cjs",
+    "test": "node build.cjs && node test/ui.cjs && node test/playthrough.cjs",
+    "record": "node build.cjs && node record.cjs"
+  },
+  "dependencies": {
+    "three": "0.170.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "playwright-core": "1.66.0"
+  }
+}
